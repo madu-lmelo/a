@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Criar Gaveta</title>
+    <link rel="stylesheet" href="c_gaveta.css">
+    <link rel="stylesheet" href="../../../css/padrao.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+</head>
+<body>
+    <!-- ===== SIDEBAR ===== -->
+    <div class="sidebar">
+        <img class="logo" src="../../../img/logoreuse.png">
+        <a href="../../closet/closet.html"><i class="bi bi-house-door"></i><span>Meu Closet</span></a> <!-- mudar para uma casinha -->
+        <a href="../../pesquisa/pesquisa.html"><i class="bi bi-search"></i><span>Pesquisa</span></a>
+        <a href="../../cadastro closet/cadastro roupa/cr_cpf.html"><i class="bi bi-plus-square"></i><span>Nova roupa</span></a>
+        <a href="../../doacao/doacoes.html"><i class="bi bi-gift"></i><span>Doações</span></a>
+        <a href="../../informacoes pessoais/cpf_perfil.html"><i class="bi bi-person"></i><span>Meu Perfil</span></a>
+    </div>
+
+    <!-- ===== ABA GERAL ===== -->
+    <div class="content">
+
+        <!-- ===== TOP-BAR CONTAINER ===== -->
+        <div class="topbar-container">
+            <div><h1>Criação de  Gaveta</h1></div>
+        </div>
+
+        <!-- ===== LINHA DIVISORA ===== -->
+        <hr>
+
+        <!-- ===== SECTION (ESPECÍFICA DE CADA PÁGINA) ===== -->
+        <section>
+            <section class="form-section">
+                <!-- <h2>Criação de gaveta</h2> -->
+                
+                <!-- === SELEÇÃO DE FOTO DA GAVETA === -->
+                <div class="foto-gaveta-container">
+                    <div class="foto-gaveta" id="foto-gaveta">
+                        <i class="bi bi-image" id="icone-gaveta"></i>
+                        <span id="texto-add-foto">Adicionar imagem</span>
+                        <img id="imagem-gaveta" src="" alt="Imagem da gaveta" style="display:none;">
+                        <input type="file" id="upload-gaveta" accept="image/*" style="display:none;">
+                    </div>
+                </div>
+
+                <label for="nome-gaveta" class="label">Digite o nome da gaveta:</label>
+                <input type="text" id="nome-gaveta" placeholder="ex: casacos" class="input">
+
+                <!-- ===== PRIVACIDADE DA GAVETA ===== -->
+                <div class="gaveta-privacidade">
+                    <button class="btn-privacidade ativo" id="btn-privado">Privado</button>
+                    <button class="btn-privacidade" id="btn-publico">Público</button>
+                </div>
+
+
+                <button class="btn btn-primary" onclick="event.preventDefault(); window.location.href='../../closet/closet.html';">
+                    Criar gaveta
+                </button>
+            </section>
+        </section>
+
+    <script>
+    // Upload e salvamento da imagem da gaveta
+    const uploadGaveta = document.getElementById("upload-gaveta");
+    const containerGaveta = document.getElementById("foto-gaveta");
+    const imagemGaveta = document.getElementById("imagem-gaveta");
+    const iconeGaveta = document.getElementById("icone-gaveta");
+    const textoAddFoto = document.getElementById("texto-add-foto");
+
+    containerGaveta.addEventListener("click", () => {
+        uploadGaveta.click();
+    });
+
+    uploadGaveta.addEventListener("change", (event) => {
+        const file = event.target.files[0];
+        if (file) {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+            const imageData = e.target.result;
+            imagemGaveta.src = imageData;
+            imagemGaveta.style.display = "block";
+            iconeGaveta.style.display = "none";
+            textoAddFoto.style.display = "none";
+            localStorage.setItem("imagemGaveta", imageData);
+        };
+        reader.readAsDataURL(file);
+        }
+    });
+
+    const imagemSalva = localStorage.getItem("imagemGaveta");
+    if (imagemSalva) {
+        imagemGaveta.src = imagemSalva;
+        imagemGaveta.style.display = "block";
+        iconeGaveta.style.display = "none";
+        textoAddFoto.style.display = "none";
+    }
+    
+    // Seleciona todos os botões dentro do container de privacidade
+    const botoesPrivacidade = document.querySelectorAll(".gaveta-privacidade .btn-privacidade");
+
+    botoesPrivacidade.forEach((botao) => {
+    botao.addEventListener("click", () => {
+        // Remove a classe 'ativo' de todos os botões
+        botoesPrivacidade.forEach((b) => b.classList.remove("ativo"));
+        // Adiciona a classe 'ativo' apenas ao botão clicado
+        botao.classList.add("ativo");
+    });
+    });
+
+    </script>
+
+</body>
+</html>
